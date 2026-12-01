@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sankararao Vamaravilli</title>
+<meta name="description" content="Sankararao Vamaravilli: Full Stack Engineer specialising in Angular, React, Next.js and Node.js.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a developer's personal site, bold and playful but precise
+   IDEA the things a full stack engineer lives in: the code editor, the stack, the git log, a sticker-covered laptop
+   PICTURE a large editor window in the hero describing him as a TypeScript object, with a live caret
+   COLOUR graphite #121419 hero and contact fields, white middle; coral #ff5a4e, sky #6cc4ff, sun #ffc94a, mint #7ee0c3 as layer colours
+   TYPE Outfit 800/900 display + Inter text, JetBrains Mono only inside code
+   LAYOUT laptop: giant name left, editor right overlapping the coral ticker; phone: name, editor, buttons */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15171d);
+--ink:light-dark(#121419,#eef0f5);
+--soft:light-dark(#555c6b,#a3aaba);
+--line:light-dark(#e4e6ec,#2a2e38);
+--card:light-dark(#f5f6f9,#1c1f27);
+--g:#121419;--g2:#1b1e26;--gl:#2b303c;
+--coral:#ff5a4e;--sky:#6cc4ff;--sun:#ffc94a;--mint:#7ee0c3;
+--acc:light-dark(#e2392d,#ff7a70);
+--hb:light-dark(#eef7ff,#15171d);
+--blue:light-dark(#1a7fc4,#6cc4ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;letter-spacing:-.025em;line-height:1.02;margin:0}
+h2{font-size:clamp(34px,5vw,56px);font-weight:800;text-wrap:balance}
+h3{font-size:22px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.dark{background:var(--hb);color:var(--ink)}
+.lead{color:var(--soft);font-size:17px;max-width:36em;margin-top:16px}
+.dark .lead{color:var(--soft)}
+/* nav */
+nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);color:var(--ink);padding:12px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 19px Outfit,sans-serif;margin-right:auto}
+.logo i{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--coral);color:#121419;font-style:normal;font-size:16px;transform:rotate(-6deg)}
+nav ul{display:flex;flex-wrap:wrap;gap:2px 22px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-size:15px;font-weight:500;color:var(--soft);padding:6px 0;display:inline-block}
+nav ul a:hover,nav ul a:focus-visible{color:var(--ink);outline:none;box-shadow:0 2px 0 var(--coral)}
+.hire{background:var(--coral);color:#121419;text-decoration:none;font-weight:600;font-size:14px;padding:9px 16px;border-radius:999px}
+.hire:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+/* hero */
+.hero{position:relative;padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 56px;align-items:center;position:relative;z-index:1;padding-bottom:clamp(56px,7vw,96px)}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;opacity:.9;mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 75%)}
+.status{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--soft);background:var(--bg)}
+.status b{width:9px;height:9px;border-radius:50%;background:#22c38e;box-shadow:0 0 0 4px color-mix(in srgb,var(--mint) 25%,transparent)}
+.hero h1{font-size:clamp(52px,8.4vw,112px);font-weight:900;margin-top:22px;line-height:.92}
+.hero h1 .out{display:block;color:transparent;-webkit-text-stroke:2px var(--ink)}
+.role{margin-top:22px;font:600 clamp(19px,2.2vw,24px)/1.3 Outfit,sans-serif;color:var(--ink)}
+.role em{font-style:normal;background:var(--coral);color:#121419;padding:0 8px;border-radius:6px;white-space:nowrap}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:14px;font-weight:600;text-decoration:none;border:2px solid var(--ink);color:var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:4px 4px 0 var(--sky)}
+.btn.main{background:var(--coral);border-color:var(--coral);color:#121419}
+.btn.main:hover{box-shadow:4px 4px 0 var(--ink)}
+.btn:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.stats{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:40px}
+.stats div{font-size:14px;color:var(--soft)}
+.stats strong{display:block;font:800 36px/1 Outfit,sans-serif;color:var(--ink);margin-bottom:4px}
+/* editor */
+.editor{background:#0b0d11;border:1px solid var(--gl);border-radius:18px;box-shadow:16px 16px 0 var(--sky);overflow:hidden;transform:rotate(1.5deg)}
+.ebar{display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--g2);border-bottom:1px solid var(--gl)}
+.ebar i{width:12px;height:12px;border-radius:50%}
+.tabs{display:flex;gap:4px;margin-left:12px;overflow:hidden}
+.tab{font:500 13px "JetBrains Mono",monospace;padding:5px 12px;border-radius:8px;color:#8a92a5;white-space:nowrap}
+.tab.on{background:#0b0d11;color:#eef0f5}
+.code{display:grid;grid-template-columns:auto minmax(0,1fr);font:14px/1.75 "JetBrains Mono",monospace;padding:18px 0;overflow-x:auto}
+.ln{color:#4a5163;text-align:right;padding:0 14px 0 18px;user-select:none}
+.src{padding-right:20px;white-space:pre;color:#d8dce6}
+.k{color:#ff7ab8}.v{color:#6cc4ff}.s{color:#ffd27a}.p{color:#7ee0c3}.b{color:#ff8a5c}.c{color:#5c6478;font-style:italic}
+.caret{display:inline-block;width:8px;height:1.15em;background:var(--coral);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.efoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 16px;background:var(--coral);color:#121419;font:600 12px "JetBrains Mono",monospace}
+/* ticker */
+.ticker{background:var(--coral);color:#121419;overflow:hidden;border-block:2px solid #121419}
+.track{display:flex;gap:0;width:max-content;animation:slide 38s linear infinite}
+.track span{font:800 clamp(22px,3vw,34px)/1 Outfit,sans-serif;padding:18px 22px;white-space:nowrap;display:flex;align-items:center;gap:22px}
+.track span::after{content:"";width:14px;height:14px;background:#121419;transform:rotate(45deg)}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track,.caret{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
+/* section heads */
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 56px;align-items:end;margin-bottom:48px}
+.tagline{display:inline-block;font-weight:600;font-size:15px;color:var(--acc);margin-bottom:14px}
+.dark .tagline{color:var(--blue)}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px 64px;align-items:start}
+.big{font:600 clamp(24px,3vw,34px)/1.3 Outfit,sans-serif;letter-spacing:-.015em;text-wrap:pretty}
+.big mark{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--sun) 75%,transparent) 60%);color:inherit}
+.points{margin:32px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}
+.points li{padding-left:26px;position:relative;color:var(--soft)}
+.points li::before{content:"→";position:absolute;left:0;color:var(--acc);font-weight:700}
+.idcard{background:var(--sky);color:#121419;border:2px solid #121419;border-radius:22px;padding:26px;position:relative;box-shadow:10px 10px 0 var(--sun);transform:rotate(-1.5deg)}
+.idcard .hole{width:56px;height:10px;border-radius:99px;background:var(--bg);border:2px solid #121419;margin:0 auto 22px}
+.idcard .av{display:block;width:100%;height:auto;aspect-ratio:16/12;object-fit:cover;object-position:50% 25%;border-radius:16px;border:2px solid #121419;background:var(--coral);margin-bottom:18px}
+.edwrap{position:relative;padding-top:170px}
+.hang{position:absolute;top:0;right:8%;width:220px;z-index:3}
+.swing{position:relative;transform-origin:50% -700px;animation:sway 6s ease-in-out infinite;cursor:grab}
+.swing.kick{animation:kick 2.4s cubic-bezier(.3,.6,.4,1) 1,sway 6s ease-in-out 2.4s infinite}
+.string{position:absolute;left:50%;bottom:100%;width:2px;height:900px;margin-left:-1px;background:linear-gradient(var(--ink),var(--ink));opacity:.85}
+.string::after{content:"";position:absolute;left:50%;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--coral);border:2px solid var(--ink);display:none}
+.clip{position:absolute;left:50%;top:-14px;width:46px;height:26px;margin-left:-23px;background:var(--sun);border:2px solid #121419;border-radius:6px 6px 4px 4px;z-index:2;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
+.clip::before{content:"";position:absolute;left:50%;top:-12px;width:16px;height:14px;margin-left:-8px;border:2px solid #121419;border-bottom:0;border-radius:8px 8px 0 0}
+.polaroid{margin:0;background:#fff;padding:12px 12px 0;border-radius:6px;box-shadow:0 2px 0 rgba(0,0,0,.06),10px 16px 0 -2px rgba(18,20,25,.16),0 18px 40px rgba(18,20,25,.18);transform:rotate(-3deg);border:1px solid #e3e6ec}
+.polaroid img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 25%;border-radius:2px;background:var(--coral)}
+.polaroid figcaption{font:700 25px/1 Caveat,cursive;color:#121419;text-align:center;padding:12px 4px 14px}
+.polaroid figcaption small{display:block;font:600 17px/1.2 Caveat,cursive;color:#e2392d;margin-top:2px}
+.tape{position:absolute;right:-22px;top:30px;background:color-mix(in srgb,var(--mint) 80%,transparent);color:#121419;font:700 13px Outfit,sans-serif;padding:5px 12px;transform:rotate(-14deg);border:1.5px solid #121419;border-radius:4px;white-space:nowrap}
+@keyframes sway{0%,100%{transform:rotate(.9deg)}50%{transform:rotate(-.9deg)}}
+@keyframes kick{0%{transform:rotate(0)}12%{transform:rotate(4.5deg)}30%{transform:rotate(-3.2deg)}48%{transform:rotate(2.1deg)}66%{transform:rotate(-1.2deg)}84%{transform:rotate(.6deg)}100%{transform:rotate(.9deg)}}
+@media(prefers-reduced-motion:reduce){.swing,.swing.kick{animation:none}}
+.idcard h3{font-size:24px}
+.idcard .t{color:#2b3a4d;font-size:15px;margin:4px 0 20px}
+.idcard dl{margin:0;display:grid;gap:12px}
+.idcard dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px dashed rgba(18,20,25,.3);padding-top:12px;font-size:15px}
+.idcard dt{color:#2b3a4d}
+.idcard dd{margin:0;font-weight:600;text-align:right}
+/* stack layers */
+.layers{display:grid;gap:14px}
+.layer{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px 32px;align-items:center;padding:24px 28px;border-radius:20px;color:#121419;border:2px solid #121419;box-shadow:6px 6px 0 #121419}
+.layer:nth-child(2){margin-left:3%}.layer:nth-child(3){margin-left:6%}.layer:nth-child(4){margin-left:9%}
+.layer h3{font-size:28px;font-weight:800}
+.layer small{display:block;font-size:14px;font-weight:500;opacity:.75;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#121419;color:#fff;padding:7px 14px;border-radius:10px;font-size:14px;font-weight:500;white-space:nowrap}
+.comp{margin-top:56px}
+.comp h3{margin-bottom:18px}
+.comp .chips .chip{background:var(--bg);color:var(--ink);border:1.5px solid var(--ink);white-space:normal}
+/* git log */
+.log{position:relative;display:grid;gap:22px}
+.log::before{content:"";position:absolute;left:23px;top:10px;bottom:10px;width:4px;background:linear-gradient(var(--coral),var(--sky),var(--mint));border-radius:4px}
+.commit{display:grid;grid-template-columns:50px minmax(0,1fr);gap:20px;position:relative}
+.node{width:50px;height:50px;border-radius:50%;background:var(--bg);border:4px solid var(--coral);display:grid;place-items:center;font:800 15px Outfit,sans-serif;z-index:1}
+.commit:nth-child(2) .node{border-color:var(--sky)}
+.commit:nth-child(3) .node{border-color:var(--mint)}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.cmeta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:10px;font-size:14px;color:var(--soft)}
+.branch{font:600 13px "JetBrains Mono",monospace;padding:3px 10px;border-radius:8px;background:var(--g);color:var(--sky)}
+.cbox h3{font-size:26px}
+.co{font-weight:600;margin:4px 0 18px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}
+.cols h4{margin:0 0 10px;font:700 16px Outfit,sans-serif}
+.cbox ul{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--soft)}
+.cbox li::marker{color:var(--acc)}
+/* projects */
+.pjs{display:grid;gap:28px}
+.pj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border:2px solid var(--ink);border-radius:24px;overflow:hidden;background:var(--bg);box-shadow:8px 8px 0 var(--ink)}
+.pj:nth-child(even) .art{order:2}
+.art{position:relative;min-height:280px}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.pjb{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:14px;justify-content:center}
+.pjb h3{font-size:clamp(26px,3vw,34px);font-weight:800}
+.dur{display:inline-flex;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.dur span{padding:4px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.pjb ul{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--soft)}
+.pjb li::marker{color:var(--acc)}
+/* stickers */
+.lid{background:light-dark(#dde3ec,#2a2e38);border-radius:28px;padding:clamp(28px,4vw,56px);position:relative;display:flex;flex-wrap:wrap;gap:22px;justify-content:center;align-items:center;min-height:320px;border:10px solid light-dark(#c3ccd8,#3a3f4c)}
+.lid::after{content:"SV";position:absolute;right:24px;bottom:16px;font:900 18px Outfit,sans-serif;color:light-dark(#9aa5b5,#4a5163)}
+.stk{display:flex;align-items:center;gap:12px;padding:16px 20px;border-radius:18px;color:#121419;font-weight:600;font-size:15px;line-height:1.3;max-width:280px;box-shadow:0 0 0 5px #fff,6px 8px 0 5px rgba(18,20,25,.18)}
+.stk svg{flex:none}
+.stk.round{border-radius:999px}
+.edu{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 28px;align-items:center;margin-top:28px;padding:26px;border:2px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--sun)}
+.cap{width:84px;height:84px;border-radius:22px;background:var(--sun);display:grid;place-items:center;color:#121419}
+.edu .yr{font:800 15px Outfit,sans-serif;color:var(--acc)}
+.edu h3{font-size:24px;margin:2px 0 6px}
+.edu p{color:var(--soft)}
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:center}
+.contact h2{font-size:clamp(42px,6.5vw,84px);font-weight:900}
+.contact h2 span{color:var(--coral)}
+.term{background:#0b0d11;border:1px solid var(--gl);border-radius:18px;overflow:hidden;box-shadow:14px 14px 0 var(--coral)}
+.term .ebar{background:var(--g2)}
+.tbody{padding:18px 20px;display:grid;gap:6px;font:14px/1.6 "JetBrains Mono",monospace;color:#d8dce6}
+.cmd{color:var(--mint)}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;margin:0 -12px 8px;border-radius:12px;text-decoration:none;color:#fff;font-weight:600;overflow-wrap:anywhere}
+.row:hover{background:var(--g2)}
+.row:focus-visible{outline:2px solid var(--sun)}
+.row .lbl{color:#8a92a5;font-weight:400;min-width:76px}
+.copy{margin-left:auto;min-height:36px;padding:0 14px;border-radius:9px;border:1px solid var(--gl);background:var(--g2);color:#eef0f5;font:500 13px Inter,sans-serif;cursor:pointer}
+.copy:hover{border-color:var(--sky)}
+.copy:focus-visible{outline:2px solid var(--sun)}
+footer{background:var(--bg);color:var(--soft);font-size:14px;padding:22px max(5vw,16px);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:960px){.hero .wrap,.about,.contact .wrap,.head{grid-template-columns:minmax(0,1fr)}.editor{max-width:620px;transform:none}.layer{grid-template-columns:minmax(0,1fr)}.pj{grid-template-columns:minmax(0,1fr)}.pj:nth-child(even) .art{order:0}.art{min-height:220px}.idcard{max-width:420px;transform:none}}
+@media(max-width:960px){.edwrap{max-width:620px;padding-top:340px;margin-top:-8px}.hang{right:auto;left:50%;margin-left:-100px;width:200px;top:70px}.string{height:76px}.string::after{display:block}.swing{transform-origin:50% -76px}}
+@media(max-width:600px){.hang{width:176px;margin-left:-88px}.edwrap{padding-top:310px}}
+@media(max-width:600px){nav ul{display:none}.points,.cols{grid-template-columns:minmax(0,1fr)}.layer:nth-child(n){margin-left:0}.layer{padding:20px}.log::before{left:17px}.commit{grid-template-columns:38px minmax(0,1fr);gap:12px}.node{width:38px;height:38px;font-size:12px;border-width:3px}.cbox{padding:20px}.editor{box-shadow:8px 8px 0 var(--sky)}.code{font-size:12.5px}.edu{grid-template-columns:minmax(0,1fr)}.hero h1 .out{-webkit-text-stroke:1.5px var(--ink)}}
+/* ---------- animations ---------- */
+.blob{position:absolute;border-radius:50%;opacity:.6;pointer-events:none;animation:float 14s ease-in-out infinite}
+.blob.b1{width:280px;height:280px;background:radial-gradient(circle at 30% 30%,#ffd0cc,transparent 70%);left:-60px;top:40px}
+.blob.b2{width:360px;height:360px;background:radial-gradient(circle at 40% 40%,#cfeaff,transparent 70%);right:20%;bottom:-120px;animation-delay:-5s}
+.blob.b3{width:200px;height:200px;background:radial-gradient(circle at 40% 40%,#fff0c2,transparent 70%);left:42%;top:-40px;animation-delay:-9s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-20px) scale(1.08)}66%{transform:translate(-20px,24px) scale(.95)}}
+.hero h1{white-space:nowrap}
+.ch{display:inline-block;animation:pop .7s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes pop{from{opacity:0;transform:translateY(.5em) rotate(8deg)}}
+.fade-up{animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}}
+.role em{display:inline-block;transition:transform .2s}
+.role em:hover{transform:translateY(-3px) rotate(-3deg)}
+.cl{display:block;animation:type .45s steps(18,end) both}
+@keyframes type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.editor{animation:edIn 1s cubic-bezier(.2,.8,.2,1) .2s both}
+@keyframes edIn{from{opacity:0;transform:translateY(40px) rotate(4deg)}to{opacity:1;transform:rotate(1.5deg)}}
+.js .rv{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.l{transform:translateX(-60px)}
+.js .rv.r{transform:translateX(60px)}
+.js .rv.l.in,.js .rv.r.in{transform:none}
+.js .rv.pop{transform:scale(.6) rotate(var(--r,0deg))}
+.js .rv.pop.in{transform:rotate(var(--r,0deg))}
+.js .log::before{transform:scaleY(0);transform-origin:top;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.js .log.in::before{transform:none}
+.layer{transition:transform .25s,box-shadow .25s,opacity .8s}
+.layer.in:hover{transform:translate(-4px,-4px);box-shadow:10px 10px 0 #121419}
+.chip{transition:transform .2s}
+.chip:hover{transform:translateY(-3px)}
+.pj{transition:transform .3s,box-shadow .3s,opacity .8s}
+.pj:hover{box-shadow:14px 14px 0 var(--coral)}
+.art svg{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pj:hover .art svg{transform:scale(1.06)}
+.stk.in:hover{transform:rotate(0deg) scale(1.08);z-index:2;transition-delay:0s!important}
+.node{transition:transform .3s}
+.commit:hover .node{transform:scale(1.15)}
+.cbox{transition:transform .25s,box-shadow .25s}
+.commit:hover .cbox{transform:translateX(6px);box-shadow:-6px 6px 0 var(--sky)}
+.progress{position:fixed;left:0;top:0;height:4px;width:100%;background:linear-gradient(90deg,var(--coral),var(--sun),var(--sky));transform-origin:0 50%;transform:scaleX(0);z-index:20}
+.spark{position:fixed;pointer-events:none;width:8px;height:8px;border-radius:50%;z-index:30;animation:spark .7s ease-out forwards}
+@keyframes spark{to{opacity:0;transform:translate(var(--x),var(--y)) scale(.2)}}
+@media(max-width:960px){.js .rv.l:not(.in),.js .rv.r:not(.in){transform:translateY(36px)}}
+html{overflow-x:clip}
+@media(max-width:960px){@keyframes edIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}}
+@media(prefers-reduced-motion:reduce){.blob,.ch,.fade-up,.cl,.editor{animation:none!important}.js .rv,.js .rv.l,.js .rv.r{opacity:1;transform:none;transition:none}.js .rv.pop{opacity:1;transform:rotate(var(--r,0deg));transition:none}.js .log::before{transform:none}.progress{display:none}.layer,.pj,.stk,.cbox,.art svg{transition:none}}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><i>SV</i>sankararao.dev</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certs">Certifications</a></li>
+    </ul>
+    <a class="hire" href="#contact">Contact me</a>
+  </div>
+</nav>
+
+<header class="band dark hero" id="top">
+  <div class="grid-bg"></div><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  <div class="wrap">
+    <div>
+      <span class="status"><b></b>Available for full stack roles</span>
+      <h1 aria-label="Sankararao Vamaravilli" id="nm">Sankararao<span class="out">Vamaravilli</span></h1>
+      <p class="role fade-up" style="animation-delay:.9s">Full Stack Engineer building with <em>Angular</em> <em>React</em> <em>Next.js</em> &amp; <em>Node.js</em></p>
+      <div class="cta fade-up" style="animation-delay:1.05s">
+        <a class="btn main" href="#projects">View my work →</a>
+        <a class="btn" href="#contact">Let's talk</a>
+      </div>
+      <div class="stats fade-up" style="animation-delay:1.2s">
+        <div><strong><span class="count" data-to="3.5">3.5</span>+</strong>years of experience</div>
+        <div><strong>MEAN</strong>&amp; MERN stacks</div>
+        <div><strong>AI</strong>Agentic AI developer</div>
+      </div>
+    </div>
+    <div class="edwrap">
+    <div class="editor" role="img" aria-label="Code editor showing a profile of Sankararao written as a TypeScript object">
+      <div class="ebar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
+        <div class="tabs"><span class="tab on">sankararao.ts</span><span class="tab">stack.json</span></div></div>
+      <div class="code" id="code"></div>
+      <div class="efoot"><span>● TypeScript</span><span>main ✓ build passing</span></div>
+    </div>
+    <div class="hang"><div class="swing" id="swing" title="Give it a nudge">
+      <span class="string"></span><span class="clip"></span>
+      <figure class="polaroid"><img src="photo.jpg" alt="Photo of Sankararao Vamaravilli" width="640" height="640"><figcaption>Hi, I'm Sankar!<small>Full stack · Bangalore</small></figcaption></figure>
+      <span class="tape">3.5 yrs exp</span>
+    </div></div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<main>
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <span class="tagline">About me</span>
+      <p class="big">I'm a full stack engineer who turns business goals into <mark>fast, scalable web applications</mark>, from reusable Angular and React front ends to Node.js APIs that hold up in production.</p>
+      <ul class="points">
+        <li>Architecting scalable Angular, React, Next.js and Node.js solutions for digital transformation.</li>
+        <li>Modernising front ends with reusable architecture and performance optimisation.</li>
+        <li>Partnering with product, UX and backend teams on customer-centric solutions.</li>
+        <li>Driving engineering best practices for maintainable, sustainable codebases.</li>
+        <li>Leading Agile execution and mentoring junior developers.</li>
+        <li>Owning system design, testing and deployment readiness end to end.</li>
+      </ul>
+    </div>
+    <aside class="idcard">
+      <div class="hole"></div>
+      <img class="av" src="photo.jpg" alt="Sankararao Vamaravilli" width="640" height="480">
+      <h3>Sankararao Vamaravilli</h3>
+      <p class="t">Software Developer · Lansquare Technology</p>
+      <dl>
+        <div><dt>Works in</dt><dd>Bangalore, Karnataka</dd></div>
+        <div><dt>Native place</dt><dd>Andhra Pradesh, India</dd></div>
+        <div><dt>Education</dt><dd>B.Tech CSE, 2022</dd></div>
+        <div><dt>Languages</dt><dd>English, Telugu</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section class="band dark" id="stack">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="tagline">My stack</span><h2>Every layer of the app, front to back</h2></div>
+      <p class="lead">Strongest in Angular and the JavaScript ecosystem, with hands-on backend, database and cloud work across MEAN and MERN stacks.</p>
+    </div>
+    <div class="layers" id="layers"></div>
+    <div class="comp">
+      <h3>Core competencies</h3>
+      <div class="chips" id="comp"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="tagline">Experience</span><h2>My career, read like a git log</h2></div>
+      <p class="lead">Enterprise web modules, performance work and mentoring, built on a Computer Science foundation and a full-lifecycle internship.</p>
+    </div>
+    <div class="log">
+      <article class="commit">
+        <div class="node">Now</div>
+        <div class="cbox">
+          <div class="cmeta"><span class="branch">main · HEAD</span><span>July 2023 – Present</span><span>Bangalore, Karnataka</span></div>
+          <h3>Software Developer</h3>
+          <p class="co">Lansquare Technology Pvt. Ltd.</p>
+          <div class="cols">
+            <div><h4>What I do</h4><ul>
+              <li>Design and deliver scalable Angular and Node.js applications with fast, responsive experiences across devices.</li>
+              <li>Resolve complex technical challenges with Product, UX and Backend teams.</li>
+              <li>Champion code quality through reviews, reusable architecture and standard practices.</li>
+              <li>Set up version control, documentation and lifecycle standards.</li>
+              <li>Translate business goals into system designs; lead Agile execution and mentor juniors.</li>
+            </ul></div>
+            <div><h4>Highlights</h4><ul>
+              <li>Delivered enterprise web modules in Angular and Node.js, improving responsiveness, scalability and customer satisfaction.</li>
+              <li>Reduced load times through front-end optimisation, reusable components and efficient API integration.</li>
+              <li>Raised team productivity by standardising coding practices and reusable frameworks.</li>
+              <li>Improved production stability through rigorous testing and early detection of bottlenecks.</li>
+              <li>Mentored junior developers, speeding up onboarding and lifting team standards.</li>
+            </ul></div>
+          </div>
+        </div>
+      </article>
+      <article class="commit">
+        <div class="node">Intern</div>
+        <div class="cbox">
+          <div class="cmeta"><span class="branch">feature/internship</span><span>2 months</span><span>Remote</span></div>
+          <h3>Intern</h3>
+          <p class="co">Wipro</p>
+          <ul>
+            <li>Worked across the full development lifecycle of a Java-based full stack news application.</li>
+            <li>Designed, integrated and delivered features with cross-functional teams, connecting front end and back end.</li>
+            <li>Ran user testing, incorporated stakeholder feedback and fixed performance issues.</li>
+            <li>Took part in sprint ceremonies, releases and production deployments.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="commit">
+        <div class="node">2022</div>
+        <div class="cbox">
+          <div class="cmeta"><span class="branch">init</span><span>Graduated 2022</span><span>Eluru, Andhra Pradesh</span></div>
+          <h3>B.Tech in Computer Science &amp; Engineering</h3>
+          <p class="co" style="margin-bottom:0">Sir C R Reddy College of Engineering (SCRRCOE)</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="projects" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="tagline">Projects</span><h2>Things I've shipped</h2></div>
+      <p class="lead">A live digital signage platform, a full stack news app and a machine learning image classifier.</p>
+    </div>
+    <div class="pjs" id="pjs"></div>
+  </div>
+</section>
+
+<section class="band dark" id="certs">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="tagline">Certifications</span><h2>Stickers I've earned</h2></div>
+      <p class="lead">Cloud, Angular and AI learning, collected on the laptop lid.</p>
+    </div>
+    <div class="lid" id="lid"></div>
+  </div>
+</section>
+
+<section class="band dark contact" id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div>
+      <h2>Let's build something <span>great.</span></h2>
+      <p class="lead">I'm open to full stack engineering roles working on scalable products with Angular, React, Next.js and Node.js. Email or LinkedIn is the quickest way to reach me.</p>
+    </div>
+    <div class="term">
+      <div class="ebar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div class="tabs"><span class="tab on">contact.sh</span></div></div>
+      <div class="tbody">
+        <span class="cmd">$ sankararao --contact</span>
+        <a class="row" href="mailto:vamaravillisankararao123@gmail.com"><span class="lbl">email</span>vamaravillisankararao123@gmail.com<button class="copy" type="button" data-copy="vamaravillisankararao123@gmail.com">Copy</button></a>
+        <a class="row" href="tel:+916360558503"><span class="lbl">phone</span>+91 63605 58503<button class="copy" type="button" data-copy="+916360558503">Copy</button></a>
+        <a class="row" href="https://www.linkedin.com/in/sankararao-vamaravilli-b53413221/" target="_blank" rel="noopener"><span class="lbl">linkedin</span>sankararao-vamaravilli ↗</a>
+        <span class="cmd">$ <span class="caret"></span></span>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Sankararao Vamaravilli</span><span>Full Stack Engineer · Bangalore, Karnataka · Native of Andhra Pradesh</span></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* editor code */
+const S=x=>`<span class="s">"${esc(x)}"</span>`;
+const arr=a=>'['+a.map(S).join(', ')+']';
+const lines=[
+ `<span class="c">// hello, world 👋</span>`,
+ `<span class="k">const</span> <span class="v">sankararao</span> = {`,
+ `  <span class="p">role</span>: ${S('Full Stack Engineer')},`,
+ `  <span class="p">experience</span>: ${S('3.5 years')},`,
+ `  <span class="p">company</span>: ${S('Lansquare Technology')},`,
+ `  <span class="p">location</span>: ${S('Bangalore, Karnataka')},`,
+ `  <span class="p">native</span>: ${S('Andhra Pradesh')},`,
+ `  <span class="p">frontend</span>: ${arr(['Angular','React','Next.js'])},`,
+ `  <span class="p">backend</span>: ${arr(['Node.js','Express'])},`,
+ `  <span class="p">data</span>: ${arr(['MongoDB','Firebase'])},`,
+ `  <span class="p">workflow</span>: ${S('Agentic AI development')},`,
+ `  <span class="p">openToWork</span>: <span class="b">true</span>,`,
+ `};`,
+ `<span class="v">sankararao</span>.<span class="p">build</span>(<span class="s">"your next product"</span>);<span class="caret"></span>`
+];
+document.getElementById('code').innerHTML=`<div class="ln">${lines.map((_,i)=>i+1).join('<br>')}</div><div class="src">${lines.map((l,i)=>`<span class="cl" style="animation-delay:${(0.9+i*0.12).toFixed(2)}s">${l||' '}</span>`).join('')}</div>`;
+
+/* ticker */
+const tk=['Angular','React.js','Next.js','Node.js','Express.js','TypeScript','MongoDB','Firebase','AWS','RxJS','REST APIs','Git'];
+const half=tk.map(t=>`<span>${t}</span>`).join('');
+document.getElementById('track').innerHTML=half+half;
+
+/* layers */
+const layers=[
+ {n:'Frontend',d:'What users see and touch',c:'var(--sky)',i:['Angular','React.js','Next.js','TypeScript','JavaScript','HTML5','CSS3','Bootstrap','RxJS']},
+ {n:'Backend',d:'APIs and business logic',c:'var(--coral)',i:['Node.js','Express.js','RESTful APIs','API security','Real-time apps']},
+ {n:'Data',d:'Where everything is stored',c:'var(--sun)',i:['MongoDB','Firebase']},
+ {n:'Cloud & tools',d:'Shipping it reliably',c:'var(--mint)',i:['AWS','Git','CI/CD','Containerisation','MEAN stack','MERN stack']}
+];
+document.getElementById('layers').innerHTML=layers.map(l=>`<div class="layer" style="background:${l.c}"><div><h3>${l.n}</h3><small>${l.d}</small></div><div class="chips">${l.i.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>`).join('');
+const comp=['Full stack web applications','Enterprise architecture & modernisation','Component-driven frontend engineering','SSR, SSG & performance optimisation','Micro frontends & modular architecture','Responsive, accessible & SEO-optimised UI','State management & RxJS','REST API development & security','Scalable backend & real-time apps','Cloud-native development & containers','CI/CD automation & DevOps'];
+document.getElementById('comp').innerHTML=comp.map(x=>`<span class="chip">${x}</span>`).join('');
+
+/* projects */
+const arts={
+ sign:`<svg viewBox="0 0 400 280" preserveAspectRatio="xMidYMid slice"><rect width="400" height="280" fill="#6cc4ff"/><circle cx="330" cy="60" r="90" fill="#8fd3ff"/><rect y="220" width="400" height="60" fill="#121419"/>
+  <rect x="50" y="62" width="190" height="118" rx="10" fill="#121419"/><rect x="60" y="72" width="170" height="98" rx="4" fill="#ff5a4e"/><rect x="74" y="88" width="90" height="12" rx="4" fill="#fff"/><rect x="74" y="108" width="60" height="9" rx="4" fill="#ffd0c9"/><circle cx="196" cy="132" r="24" fill="#ffc94a"/><rect x="134" y="180" width="20" height="40" fill="#121419"/><rect x="104" y="214" width="80" height="8" rx="4" fill="#2b303c"/>
+  <rect x="268" y="40" width="96" height="150" rx="10" fill="#121419"/><rect x="277" y="49" width="78" height="132" rx="4" fill="#fff"/><rect x="286" y="60" width="60" height="46" rx="4" fill="#7ee0c3"/><rect x="286" y="116" width="50" height="8" rx="4" fill="#121419"/><rect x="286" y="130" width="36" height="8" rx="4" fill="#a9b0c0"/><rect x="286" y="152" width="60" height="16" rx="8" fill="#ff5a4e"/><rect x="306" y="190" width="20" height="30" fill="#121419"/>
+  <path d="M240 110 C255 110 255 90 268 90" stroke="#121419" stroke-width="3" stroke-dasharray="5 6" fill="none"/></svg>`,
+ news:`<svg viewBox="0 0 400 280" preserveAspectRatio="xMidYMid slice"><rect width="400" height="280" fill="#ffc94a"/><circle cx="70" cy="230" r="110" fill="#ffd877"/>
+  <g transform="rotate(-5 200 140)"><rect x="98" y="44" width="210" height="180" rx="8" fill="#121419" transform="translate(10 10)"/><rect x="98" y="44" width="210" height="180" rx="8" fill="#fff" stroke="#121419" stroke-width="3"/><rect x="116" y="60" width="174" height="20" rx="4" fill="#121419"/><rect x="116" y="88" width="174" height="3" fill="#121419"/><rect x="116" y="102" width="84" height="66" rx="4" fill="#ff5a4e"/><g fill="#a9b0c0"><rect x="210" y="102" width="80" height="8" rx="4"/><rect x="210" y="118" width="70" height="8" rx="4"/><rect x="210" y="134" width="80" height="8" rx="4"/><rect x="210" y="150" width="56" height="8" rx="4"/><rect x="116" y="182" width="174" height="8" rx="4"/><rect x="116" y="198" width="120" height="8" rx="4"/></g></g>
+  <g transform="translate(300 40)"><rect width="70" height="36" rx="10" fill="#121419"/><text x="35" y="24" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="14" font-weight="600" fill="#ffc94a">GET</text></g></svg>`,
+ bird:`<svg viewBox="0 0 400 280" preserveAspectRatio="xMidYMid slice"><rect width="400" height="280" fill="#7ee0c3"/><circle cx="320" cy="70" r="34" fill="#ffc94a"/>
+  <path d="M0 230 Q100 205 200 222 T400 215 V280 H0z" fill="#5cc9a8"/><path d="M60 205 L300 192" stroke="#121419" stroke-width="7" stroke-linecap="round"/>
+  <path d="M150 196 C124 170 128 120 176 110 C212 102 238 126 236 156 C234 184 202 202 150 196z" fill="#ff5a4e" stroke="#121419" stroke-width="3"/>
+  <path d="M160 186 C176 160 212 154 230 166 C222 188 196 198 160 186z" fill="#d93d32"/>
+  <circle cx="214" cy="116" r="26" fill="#ff5a4e" stroke="#121419" stroke-width="3"/><circle cx="222" cy="110" r="5" fill="#121419"/><circle cx="223.6" cy="108.4" r="1.6" fill="#fff"/><path d="M238 112 L258 117 L238 123z" fill="#ffc94a" stroke="#121419" stroke-width="2"/>
+  <path d="M150 196 L114 212 L130 190z" fill="#d93d32"/><path d="M176 198 L174 208 M192 198 L192 208" stroke="#121419" stroke-width="4" stroke-linecap="round"/>
+  <rect x="104" y="72" width="180" height="146" rx="8" fill="none" stroke="#121419" stroke-width="3" stroke-dasharray="12 7"/><rect x="104" y="50" width="70" height="24" rx="6" fill="#121419"/><text x="139" y="67" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="600" fill="#7ee0c3">robin</text></svg>`
+};
+const pj=[
+ {t:'Pickcel: Digital Signage Platform',d:['469 days','Production platform'],art:'sign',b:['Built and maintained a proprietary platform distributing content across many display endpoints.','Improved functionality, stability and performance for evolving customer needs.','Shipped deployments, production updates and continuous enhancements on live environments.']},
+ {t:'News Application',d:['92 days','Java full stack'],art:'news',b:['Designed and developed a full stack news app covering both front end and back end.','Built RESTful services and dynamic UI components for fast content delivery.','Applied industry-standard engineering practices end to end.']},
+ {t:'Bird Species Identification',d:['120 days','Machine learning · Python'],art:'bird',b:['Built an image classifier in Python to identify and categorise bird species.','Applied ML algorithms and data preprocessing to raise classification accuracy.','Used computer vision and predictive analytics techniques.']}
+];
+document.getElementById('pjs').innerHTML=pj.map(p=>`<article class="pj"><div class="art" role="img" aria-label="${esc(p.t)} illustration">${arts[p.art]}</div><div class="pjb"><div class="dur">${p.d.map(x=>`<span>${x}</span>`).join('')}</div><h3>${p.t}</h3><ul>${p.b.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`).join('');
+
+/* stickers */
+const ic={
+ aws:`<svg width="34" height="34" viewBox="0 0 34 34"><path d="M9 22a7 7 0 0 1 1-13.9A9 9 0 0 1 27 11a5.5 5.5 0 0 1-1 11z" fill="#121419"/><path d="M8 27c6 3 13 3 19 0" stroke="#121419" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+ ng:`<svg width="34" height="34" viewBox="0 0 34 34"><path d="M17 2 31 7l-2 18-12 7-12-7L3 7z" fill="#121419"/><path d="M17 8l-7 17h3l1.5-4h5l1.5 4h3zm-1.5 10.5L17 14l1.5 4.5z" fill="#fff"/></svg>`,
+ ai:`<svg width="34" height="34" viewBox="0 0 34 34"><rect x="5" y="9" width="24" height="18" rx="6" fill="#121419"/><circle cx="13" cy="18" r="2.5" fill="#fff"/><circle cx="21" cy="18" r="2.5" fill="#fff"/><path d="M17 9V4" stroke="#121419" stroke-width="3"/><circle cx="17" cy="4" r="2.5" fill="#121419"/></svg>`,
+ web:`<svg width="34" height="34" viewBox="0 0 34 34"><rect x="3" y="6" width="28" height="22" rx="4" fill="#121419"/><path d="m12 13-4 4 4 4M22 13l4 4-4 4M19 12l-4 10" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`
+};
+const certs=[
+ {t:'AWS Certified Developer – Associate · 2024',c:'#ffc94a',i:'aws',r:-4},
+ {t:'Angular Basics',c:'#ff5a4e',i:'ng',r:3,round:1},
+ {t:'Introduction to Web Development with ChatGPT',c:'#6cc4ff',i:'web',r:-2},
+ {t:'CS205: Building With Artificial Intelligence',c:'#7ee0c3',i:'ai',r:4},
+ {t:'AI Tools and ChatGPT Workshop',c:'#ffffff',i:'ai',r:-3,round:1}
+];
+document.getElementById('lid').innerHTML=certs.map(c=>`<div class="stk${c.round?' round':''}" style="background:${c.c};transform:rotate(${c.r}deg)">${ic[c.i]}<span>${c.t}</span></div>`).join('');
+
+/* swinging photo */
+const sw=document.getElementById('swing');
+const nudge=()=>{sw.classList.remove('kick');void sw.offsetWidth;sw.classList.add('kick')};
+sw.addEventListener('mouseenter',nudge);sw.addEventListener('click',nudge);
+sw.addEventListener('animationend',e=>{if(e.animationName==='kick')sw.classList.remove('kick')});
+setTimeout(nudge,600);
+/* ---------- animations ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nm=document.getElementById('nm');
+if(!RM){let d=0;const split=el=>{[...el.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();[...n.textContent].forEach(c=>{const sp=document.createElement('span');sp.className='ch';sp.setAttribute('aria-hidden','true');sp.textContent=c;sp.style.animationDelay=(0.15+d++*0.035)+'s';f.appendChild(sp)});n.replaceWith(f)}else if(n.nodeType===1)split(n)})};split(nm)}
+document.querySelectorAll('.count').forEach(el=>{if(RM)return;const to=+el.dataset.to;const t0=performance.now()+1200;el.textContent='0.0';const step=t=>{const k=Math.min(1,Math.max(0,(t-t0)/1400));el.textContent=(to*(1-(1-k)**3)).toFixed(1);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+const mark=(sel,cls,stagger)=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');if(cls)el.classList.add(cls);if(stagger)el.style.transitionDelay=(i%6*stagger)+'s'});
+mark('.head');mark('.big');mark('.points li',null,.07);mark('.idcard','r');
+mark('.layer','l',.1);mark('.comp .chip',null,.04);mark('.commit','l',.12);
+mark('.contact h2','l');mark('.contact .lead');mark('.term','r');
+document.querySelectorAll('.pj').forEach((el,i)=>el.classList.add('rv',i%2?'r':'l'));
+document.querySelectorAll('.stk').forEach((el,i)=>{const r=(el.style.transform.match(/-?[\d.]+/)||['0'])[0];el.style.setProperty('--r',r+'deg');el.style.transform='';el.classList.add('rv','pop');el.style.transitionDelay=(i*.12)+'s'});
+const lg=document.querySelector('.log');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));io.observe(lg);
+const pr=document.getElementById('prog');
+const onScroll=()=>{const h=document.documentElement;pr.style.transform=`scaleX(${h.scrollTop/((h.scrollHeight-h.clientHeight)||1)})`};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+if(!RM&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.pj').forEach(c=>{
+  c.addEventListener('mousemove',e=>{if(!c.classList.contains('in'))return;const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(1000px) rotateY(${x*5}deg) rotateX(${-y*5}deg) translateY(-4px)`});
+  c.addEventListener('mouseleave',()=>{c.style.transform=''});
+});
+const cols=['#ff5a4e','#ffc94a','#6cc4ff','#7ee0c3'];
+document.querySelectorAll('.btn,.hire').forEach(b=>b.addEventListener('click',e=>{if(RM)return;for(let i=0;i<14;i++){const s=document.createElement('span');s.className='spark';const a=Math.random()*Math.PI*2,d=40+Math.random()*60;s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';s.style.background=cols[i%4];s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),750)}}));
+/* copy */
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async e=>{
+  e.preventDefault();e.stopPropagation();
+  try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied ✓';}catch(err){b.textContent='Select & copy';}
+  setTimeout(()=>{b.textContent='Copy'},1800);
+}));
+}
+</script>
+</body>
+</html>
